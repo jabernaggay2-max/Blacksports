@@ -1,0 +1,55 @@
+NETLIFY_DATABASE_URL_UNPOOLEDhttps://sports.bzzoiro.com/api/v1/${a}/livedocument.getElementById("darkModeBtn").addEventListener("click", () => { document.body.classList.toggle("light-mode"); });
+const links=document.querySelectorAll("nav a"),scoresContainer=document.getElementById("scores-container"),standingsContainer=document.getElementById("standings-container"),favTeamKey="blackSportsFavTeam";
+let API_KEY="DEIN_API_KEY_HIER";
+function animateGoal(a){a.style.transition="background 0.3s",a.style.backgroundColor="#ff0",setTimeout(()=>a.style.backgroundColor="",500)}
+async function fetchLiveScores(a){scoresContainer.innerHTML="Lade Ergebnisse...";try{const b=await fetch(`https://sports.bzzoiro.com/api/v1/${a}/live`,{headers:{"Authorization":`Token ${API_KEY}`}}),c=await b.json();scoresContainer.innerHTML="",c.matches.forEach(d=>{const e=document.createElement("div");e.classList.add("match");const f=document.createElement("h3");f.textContent=`${d.home} vs ${d.away} – ${d.score}`,e.appendChild(f);const g=localStorage.getItem(favTeamKey);g&&(d.home===g||d.away===https://sports.bzzoiro.com/api/v1/${a}/livebody { background-color: #121212; color: #fff; font-family: Arial, sans-serif; margin:0; padding:0; }
+header { background-color:#1f1f1f; padding:1em; text-align:center; }
+nav ul { list-style:none; display:flex; justify-content:center; gap:1em; padding:0; }
+nav a { color:#fff; text-decoration:none; font-weight:bold; }
+nav a.active { text-decoration:underline; }
+main { padding:2em; text-align:center; }
+#scores-container, #standings-container { margin-top:1em; }
+button { margin-left:1em; cursor:pointer; }
+footer { background-color:#1f1f1f; padding:1em; text-align:center; margin-top:2em; }
+body.light-mode { background-color:#f0f0f0; color:#222; }
+body.light-mode header, body.light-mode footer { background-color:#ddd; }
+body.light-mode nav a { color:#222; }<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackSports Live</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>BlackSports Live</h1>
+        <nav>
+            <ul>
+                <li><a href="#" class="active" data-sport="football">Fußball</a></li>
+                <li><a href="#" data-sport="basketball">Basketball</a></li>
+                <li><a href="#" data-sport="handball">Handball</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="live-scores">
+            <h2>Live Ergebnisse</h2>
+            <div id="scores-container">Lade Ergebnisse...</div>
+        </section>
+
+        <section id="standings">
+            <h2>Tabellen & Statistiken</h2>
+            <div id="standings-container">Lade Tabellen...</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 BlackSports</p>
+        <button id="darkModeBtn">Dark/Light Mode</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
